@@ -1,0 +1,22 @@
+name: May Ao Dau Tien Cua Toi
+
+# Workflow này sẽ tự động chạy mỗi khi bạn bấm "Save" (Push) code
+on: [push]
+
+jobs:
+  chay-thu-nghiem:
+    # Ra lệnh cho GitHub mượn một máy ảo chạy hệ điều hành Ubuntu (Linux)
+    runs-on: ubuntu-latest
+
+    steps:
+      # Bước 1: Lấy code từ kho lưu trữ bỏ vào máy ảo
+      - name: Lay code ve may ao
+        uses: actions/checkout@v4
+
+      # Bước 2: Ra lệnh cho máy ảo in một câu chào ra màn hình
+      - name: May ao chao ban
+        run: echo "Xin chao! May ao GitHub dang hoat dong thanh cong!"
+
+      # Bước 3: Xem thử máy ảo này đang có những file gì
+      - name: Kiem tra cac file trong may ao
+        run: ls -la
